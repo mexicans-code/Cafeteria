@@ -1,7 +1,6 @@
 package prototype;
 
 public abstract class Bebida implements Cloneable {
-
     protected String nombre;
     protected double precio;
 
@@ -10,27 +9,13 @@ public abstract class Bebida implements Cloneable {
         this.precio = precio;
     }
 
-    public abstract Bebida clonar(); // Nos sirve para crear una copia exacta del objeto
+    public abstract void mostrar();
 
-    public String getNombre() {
-        return nombre;
+    public Bebida clonar() {
+        try {
+            return (Bebida) super.clone();
+        } catch (CloneNotSupportedException e) {
+            return null;
+        }
     }
-
-    public double getPrecio() {
-        return precio;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public void setPrecio(double precio) {
-        this.precio = precio;
-    }
-
-    @Override
-    public String toString() {
-        return "Bebida [nombre=" + nombre + ", precio=" + precio + "]";
-    }
-
 }
